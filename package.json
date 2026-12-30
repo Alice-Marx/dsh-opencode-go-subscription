@@ -1,6 +1,6 @@
 {
   "name": "dsh-opencode-go-subscription",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "在 DeepSeek Harness 中接入 OpenCode Go 订阅套餐：保存 API 密钥、写入 opencode-go 提供商、设置默认模型，并在设置页和输入区查看 5 小时 / 每周 / 每月额度。",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.5",
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.2",
     "node": ">=22"
   },
   "scripts": {

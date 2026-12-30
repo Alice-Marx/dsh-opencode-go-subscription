@@ -1,6 +1,6 @@
 # dsh-opencode-go-subscription
 
-[![version](https://img.shields.io/badge/version-0.1.1-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
 [![npm](https://img.shields.io/npm/v/dsh-opencode-go-subscription)](https://www.npmjs.com/package/dsh-opencode-go-subscription)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![dsh](https://img.shields.io/badge/DSH-0.3.0--rc.5-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
@@ -12,7 +12,7 @@ English · [README.en.md](README.en.md)
 
 ![DSH 设置 → OpenCode Go：已连接、三条额度窗口和默认模型](assets/settings.png)
 
-> 真实界面截图（DSH 0.3.0-rc.5，隔离的测试 profile）。图里的密钥来自测试环境，已打码。
+> 真实界面截图（DSH 0.3.0-rc.5，隔离的测试 profile）。图里的密钥来自测试环境，已打码。DSH 0.4.0-rc.2 上的同一页面也已实测。
 
 ## 它解决什么
 
@@ -27,7 +27,7 @@ DSH 0.3 已经内置了 `opencode-go` 这个 pi-ai 提供商路由，但要手�
 
 ## 快速开始
 
-前置条件：**DSH 0.3.0-rc.5 或更新的 0.3.x**（`engines.dsh: ^0.3.0-rc.5`），以及一个 OpenCode Go 订阅的 API Key（在 [OpenCode Console](https://opencode.ai/console) 创建）。
+前置条件：**DSH 0.3.0-rc.5 或 DSH 0.4.0-rc.2 及以上**（`engines.dsh: ^0.3.0-rc.5 || ^0.4.0-rc.2`），以及一个 OpenCode Go 订阅的 API Key（在 [OpenCode Console](https://opencode.ai/console) 创建）。
 
 ### 1. 安装
 
@@ -64,7 +64,7 @@ npm 页面：<https://www.npmjs.com/package/dsh-opencode-go-subscription>（`npm
 
 ### 3. 开始对话
 
-新会话会用你选择的 `opencode-go` 模型。已有会话可以在输入区的模型选择器里切换，模型列表来自 DSH 内置的 pi-ai 目录（0.3.0-rc.5 带 30+ 个 `opencode-go` 模型）。插件在请求准备阶段会给缺少 `sessionId` 的辅助调用补一个稳定的 `x-opencode-session`，普通对话由 DSH/pi-ai 自己带上。
+新会话会用你选择的 `opencode-go` 模型。已有会话可以在输入区的模型选择器里切换，模型列表来自 DSH 内置的 pi-ai 目录（0.3.0-rc.5 带 31 个 `opencode-go` 对话模型，0.4.0-rc.2 带 32 个）。插件在请求准备阶段会给缺少 `sessionId` 的辅助调用补一个稳定的 `x-opencode-session`，普通对话由 DSH/pi-ai 自己带上。
 
 ## 功能细节
 
@@ -128,7 +128,8 @@ OpenCode 官方 usage 接口返回 `rolling`（5 小时滚动）、`weekly`、`m
 
 ## 兼容性与已知限制
 
-- 实测于 **DSH 0.3.0-rc.5**（Web，Windows，Edge/Chromium）。`engines.dsh` 声明 `^0.3.0-rc.5`；没有在 0.4.x 上验证。
+- 实测于 **DSH 0.3.0-rc.5** 与 **DSH 0.4.0-rc.2**（Web，Windows，Edge/Chromium）：两版都走通了 安装 → 设置页 → 连接 → 额度 → 默认模型 → 真实对话 → 胶囊。`engines.dsh` 声明 `^0.3.0-rc.5 || ^0.4.0-rc.2`。
+- 0.4 的 pi-ai 目录有变化：新增 `deepseek-v4.1-flash-fast`、`glm-5.3-fast`、`kimi-k3.1-pro-fast` 等，移除了 `muse-ember-1.1-free`、`muse-spark-1.2-contributor`、`muse-spark-1.3-contributor`，并多了 5 个 `typesafe-system-one` 分类器模型（插件列表不展示它们）。连接后的列表以 DSH 的实时目录为准；未连接时用内置的 35 个模型并集（0.3 + 0.4）作回退。
 - 使用 DSH 内置的 `opencode-go` 提供商路由；如果 DSH 的 pi-ai 目录还没收录某个新模型（比如控制台里刚发布的），模型选择器里暂时看不到它，可以等 DSH 升级或自行在 `llm-pi-ai` 的 `providers.opencode-go.models` 里补充。
 - 额度百分比是官方接口给的**套餐内用量**；超出套餐后的余额计费不在这个接口里，页面也不会显示余额。
 - Web 测试 profile 的完整流程已实测：安装 → 设置页 → 连接 → 默认模型 → 真实对话 → 胶囊。
@@ -162,7 +163,7 @@ node --test test/*.test.mjs
 
 本插件是独立实现，代码为原创；下面这些项目和资料提供了产品思路与接口事实，特此致谢：
 
-- **[OpenCode](https://opencode.ai)** — Go 订阅、官方 usage 接口与文档（<https://opencode.ai/docs/console/go/>）；pi-ai 的 `opencode-go` 提供商目录（`@earendil-works/pi-ai`，DSH 0.3.0-rc.5 内置 1.9.0）。
+- **[OpenCode](https://opencode.ai)** — Go 订阅、官方 usage 接口与文档（<https://opencode.ai/docs/console/go/>）；pi-ai 的 `opencode-go` 提供商目录（`@earendil-works/pi-ai`，DSH 0.3.0-rc.5 内置 1.9.0，0.4.0-rc.2 内置 1.11.0）。
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** — `dsh-doc` 的插件开发文档（bundle patch、`settings.section`、`conversation.composer.dock`、`llm-pi-ai/request-headers`、`dsh-settings` 的 `describe`/`mutate`）与源码（0.3.0-rc.5）。
 - **[viztor/dsh-opencode-patch](https://github.com/viztor/dsh-opencode-patch)**（MIT）— 让我们知道 DSH 0.3 下 OpenCode 生态的现状（会话亲和、网关请求头、Go 额度监控）；本插件没有复用其代码。
 - **[yascitom/dsh-opencode-go-box](https://github.com/yascitom/dsh-opencode-go-box)**（MIT）— 三窗口（5h/weekly/monthly）额度面板与输入区下方胶囊的交互思路；没有复用其代码。

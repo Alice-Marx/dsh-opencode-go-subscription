@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0 — 2026-12-30
+
+DSH 0.4.0-rc.2 compatibility.
+
+- **Fixed: DSH 0.4.0-rc.2 rejected 0.1.x as incompatible** (`incompatible-version`: engines.dsh `^0.3.0-rc.5`). DSH 0.4's `evaluatePluginCompatibility` matches `engines.dsh` with SemVer (prereleases included) and an own `engines.dsh` decides alone; `^0.3.0-rc.5` does not include 0.4. Widened to `^0.3.0-rc.5 || ^0.4.0-rc.2`.
+- **No runtime API breakage found on 0.4.0-rc.2**: checked the installed 0.4 packages and upgrade guides (v0.4.0-alpha.1/2/3, rc.2). `webServer.register({kind:'prefix'})`, `settings.describe/mutate`, `credentials`, `agentDefaultModel`, `llm.listModels`, the `llm-pi-ai/request-headers` waterfall event (same signature), the `settings.section` and `conversation.composer.dock` slots, and the client `__ModuleLoader__` / locale / slots APIs are unchanged. The pi-ai catalog moved 1.9.0 → 1.11.0; `opencode-go` still exists.
+- **Refreshed the offline model fallback**: now a 35-model union of the 0.3.0-rc.5 catalog (31 chat models) and the 0.4.0-rc.2 catalog (32 chat models). Adds `deepseek-v4.1-flash-fast`, `glm-5.3-fast`, `kimi-k3.1-pro-fast`, `muse-ember-1.1`; keeps 0.3-only ids so the pre-connect picker still lists them on 0.3. The live `ctx.llm.listModels('opencode-go')` result still wins after a key is stored; the five `typesafe-system-one` classifier models are not shown.
+- Version strings: `version` in `/state` and the usage User-Agent are 0.2.0.
+
+### Verified on DSH 0.4.0-rc.2 (Windows, isolated Web profile, Edge headless via Playwright)
+
+- Fresh `DSH_HOME` + web template profile; `dsh plugin --profile ocg040 add <local dir>` installed the link and the bundle; `dsh --profile ocg040 --no-open --port 38473` booted with no skip/incompatibility warning.
+- Settings → OpenCode Go rendered in Chinese; pre-connect it showed the fallback list; connected a real Go key through the form → 已连接, three quota windows (0% used, reset countdowns), default model `opencode-go / deepseek-v4.1-flash`, 32 model options from the 0.4 live catalog; no key text in the page; no console/page errors.
+- Sent a real chat message → reply `pong` in 2 s; the composer dock pill showed `OpenCode Go ● 5 小时 0% ● 每周 0% ● 每月 0%` and expanded to the three-window panel.
+- 18 unit tests still pass. Not verified: DSH Desktop window after the upgrade (needs reload), 0.4.0 final (rc.2 only), 0.5.x.
+
 ## 0.1.1 — 2026-12-30
 
 Docs-only republish so the npm page carries the npm install instructions and npm badge: README (both languages) now lists dsh plugin add dsh-opencode-go-subscription first, links the npm page, and the version badge is 0.1.1. No code changes from 0.1.0.

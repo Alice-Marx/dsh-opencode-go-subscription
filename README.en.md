@@ -1,6 +1,6 @@
 # dsh-opencode-go-subscription
 
-[![version](https://img.shields.io/badge/version-0.1.1-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
 [![npm](https://img.shields.io/npm/v/dsh-opencode-go-subscription)](https://www.npmjs.com/package/dsh-opencode-go-subscription)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![dsh](https://img.shields.io/badge/DSH-0.3.0--rc.5-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
@@ -12,7 +12,7 @@
 
 ![DSH Settings → OpenCode Go: connected, three quota windows, default model](assets/settings.png)
 
-> A real screenshot from DSH 0.3.0-rc.5 in an isolated test profile. The key shown there was masked.
+> A real screenshot from DSH 0.3.0-rc.5 in an isolated test profile. The key shown there was masked. The same page was also verified on DSH 0.4.0-rc.2.
 
 ## What it solves
 
@@ -27,7 +27,7 @@ This plugin puts all of it on one page:
 
 ## Quick start
 
-Requires **DSH 0.3.0-rc.5 or a newer 0.3.x** (`engines.dsh: ^0.3.0-rc.5`) and an OpenCode Go API key (create one in the [OpenCode Console](https://opencode.ai/console)).
+Requires **DSH 0.3.0-rc.5 or DSH 0.4.0-rc.2 and later** (`engines.dsh: ^0.3.0-rc.5 || ^0.4.0-rc.2`) and an OpenCode Go API key (create one in the [OpenCode Console](https://opencode.ai/console)).
 
 ### 1. Install
 
@@ -64,7 +64,7 @@ After installing, open **Settings → OpenCode Go** (or click the `OpenCode Go` 
 
 ### 3. Start chatting
 
-New sessions use the `opencode-go` model you picked. Existing chats can switch in the composer's model selector; the model list comes from DSH's built-in pi-ai catalog (30+ `opencode-go` models in 0.3.0-rc.5). For auxiliary calls without a `sessionId`, the plugin adds a stable `x-opencode-session` header at request-preparation time; ordinary conversation calls get theirs from DSH/pi-ai.
+New sessions use the `opencode-go` model you picked. Existing chats can switch in the composer's model selector; the model list comes from DSH's built-in pi-ai catalog (31 `opencode-go` chat models in 0.3.0-rc.5, 32 in 0.4.0-rc.2). For auxiliary calls without a `sessionId`, the plugin adds a stable `x-opencode-session` header at request-preparation time; ordinary conversation calls get theirs from DSH/pi-ai.
 
 ## Details
 
@@ -128,7 +128,8 @@ Everything lives under the same-origin path `/dsh-opencode-go-subscription/*`, r
 
 ## Compatibility and known limits
 
-- Tested on **DSH 0.3.0-rc.5** (Web, Windows, Edge/Chromium). `engines.dsh` declares `^0.3.0-rc.5`; not verified on 0.4.x.
+- Tested on **DSH 0.3.0-rc.5** and **DSH 0.4.0-rc.2** (Web, Windows, Edge/Chromium): both versions passed install → settings page → connect → quota → default model → a real chat turn → pill. `engines.dsh` declares `^0.3.0-rc.5 || ^0.4.0-rc.2`.
+- The 0.4 pi-ai catalog changed: it adds `deepseek-v4.1-flash-fast`, `glm-5.3-fast`, `kimi-k3.1-pro-fast` and others, removes `muse-ember-1.1-free`, `muse-spark-1.2-contributor` and `muse-spark-1.3-contributor`, and adds five `typesafe-system-one` classifier models (the plugin does not list them). Once connected the list is the live DSH catalog; before connecting it falls back to a 35-model union of the 0.3 and 0.4 catalogs.
 - Uses DSH's built-in `opencode-go` provider route. If DSH's pi-ai catalog does not yet list a model (for example one just released in the console), the picker will not show it until DSH is upgraded or you add it yourself under `llm-pi-ai`'s `providers.opencode-go.models`.
 - The quota percentage is plan usage as the official API reports it; pay-as-you-go balance spending is not in that endpoint and is not shown.
 - The full Web test-profile flow was exercised end to end: install → settings page → connect → default model → a real chat turn → pill.
@@ -162,7 +163,7 @@ node --test test/*.test.mjs
 
 This is an independent implementation with original code. These projects and sources informed the product and the API facts; thank you:
 
-- **[OpenCode](https://opencode.ai)** — the Go subscription, its official usage endpoint and docs (<https://opencode.ai/docs/console/go/>); the `opencode-go` provider catalog in pi-ai (`@earendil-works/pi-ai`, 1.9.0 bundled in DSH 0.3.0-rc.5).
+- **[OpenCode](https://opencode.ai)** — the Go subscription, its official usage endpoint and docs (<https://opencode.ai/docs/console/go/>); the `opencode-go` provider catalog in pi-ai (`@earendil-works/pi-ai`, 1.9.0 bundled in DSH 0.3.0-rc.5, 1.11.0 in 0.4.0-rc.2).
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** — the `dsh-doc` plugin guides (bundle patch, `settings.section`, `conversation.composer.dock`, `llm-pi-ai/request-headers`, `dsh-settings` `describe`/`mutate`) and its 0.3.0-rc.5 source.
 - **[viztor/dsh-opencode-patch](https://github.com/viztor/dsh-opencode-patch)** (MIT) — showed what the OpenCode ecosystem on DSH 0.3 looks like (session affinity, gateway headers, Go quota); no code reused.
 - **[yascitom/dsh-opencode-go-box](https://github.com/yascitom/dsh-opencode-go-box)** (MIT) — the three-window (5h/weekly/monthly) quota panel and the pill-under-the-composer interaction idea; no code reused.
