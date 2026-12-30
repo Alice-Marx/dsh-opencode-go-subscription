@@ -2,7 +2,16 @@
 
 ## 0.1.0 — 2026-12-30
 
-First release.
+First release. Published to npm as `dsh-opencode-go-subscription@0.1.0`
+(<https://www.npmjs.com/package/dsh-opencode-go-subscription>) and on GitHub as
+<https://github.com/Alice-Marx/dsh-opencode-go-subscription>.
+
+- npm: installed with `dsh plugin --profile ocgnpm add dsh-opencode-go-subscription@0.1.0` into a
+  fresh isolated profile; bundle registered, Web UI opened, **Settings → OpenCode Go** rendered
+  and read the profile's key/usage normally (no console errors). The tarball ships 14 files:
+  source, locale, icon, cordis patch, READMEs, CHANGELOG, LICENSE and both screenshots
+  (tests are not shipped). npm's staged-publishing placeholder `0.0.0-stage` was deprecated;
+  `latest` points at `0.1.0`.
 
 ### Added
 

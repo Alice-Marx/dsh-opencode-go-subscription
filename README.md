@@ -1,6 +1,7 @@
 # dsh-opencode-go-subscription
 
 [![version](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
+[![npm](https://img.shields.io/npm/v/dsh-opencode-go-subscription)](https://www.npmjs.com/package/dsh-opencode-go-subscription)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![dsh](https://img.shields.io/badge/DSH-0.3.0--rc.5-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
 [![node](https://img.shields.io/badge/node-%E2%89%A522-339933)](https://nodejs.org)
@@ -33,12 +34,19 @@ DSH 0.3 已经内置了 `opencode-go` 这个 pi-ai 提供商路由，但要手�
 在 DSH Desktop / Web 里：**插件 → 添加插件**，填入包名或本地目录。或者用命令行：
 
 ```bash
+# 从 npm 安装（推荐）
+dsh plugin add dsh-opencode-go-subscription
+
 # 从 GitHub 安装（需要本机 git）
 dsh plugin add github:Alice-Marx/dsh-opencode-go-subscription
 
 # 或在源码目录直接安装（开发时用，会以 link 方式挂载）
 dsh plugin add /path/to/dsh-opencode-go-subscription
 ```
+
+在 **插件 → 添加插件** 里也可以直接填 npm 包名 `dsh-opencode-go-subscription`。
+
+npm 页面：<https://www.npmjs.com/package/dsh-opencode-go-subscription>（`npm view dsh-opencode-go-subscription` 可看版本与 `dist-tags`）。
 
 > Desktop 的 profile 由应用独占管理，命令行的 `--profile desktop` 会被拒绝；桌面版请在 **插件** 页面里安装。Web / Headless 用 `dsh plugin --profile web add ...`。
 

@@ -1,6 +1,7 @@
 # dsh-opencode-go-subscription
 
 [![version](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
+[![npm](https://img.shields.io/npm/v/dsh-opencode-go-subscription)](https://www.npmjs.com/package/dsh-opencode-go-subscription)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![dsh](https://img.shields.io/badge/DSH-0.3.0--rc.5-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
 [![node](https://img.shields.io/badge/node-%E2%89%A522-339933)](https://nodejs.org)
@@ -33,12 +34,19 @@ Requires **DSH 0.3.0-rc.5 or a newer 0.3.x** (`engines.dsh: ^0.3.0-rc.5`) and an
 In DSH Desktop / Web: **Plugins → Add plugin**, then enter the package name or a local directory. Or from a terminal:
 
 ```bash
+# from npm (recommended)
+dsh plugin add dsh-opencode-go-subscription
+
 # from GitHub (git required)
 dsh plugin add github:Alice-Marx/dsh-opencode-go-subscription
 
 # from a source checkout (links the directory; for development)
 dsh plugin add /path/to/dsh-opencode-go-subscription
 ```
+
+In **Plugins → Add plugin** you can also just enter the npm package name `dsh-opencode-go-subscription`.
+
+npm page: <https://www.npmjs.com/package/dsh-opencode-go-subscription> (`npm view dsh-opencode-go-subscription` shows the version and `dist-tags`).
 
 > The Desktop profile is managed exclusively by the app; `--profile desktop` on the command line is refused. Install from the **Plugins** page on Desktop. Web / Headless use `dsh plugin --profile web add ...`.
 
