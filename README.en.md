@@ -123,7 +123,8 @@ Everything lives under the same-origin path `/dsh-opencode-go-subscription/*`, r
 - Tested on **DSH 0.3.0-rc.5** (Web, Windows, Edge/Chromium). `engines.dsh` declares `^0.3.0-rc.5`; not verified on 0.4.x.
 - Uses DSH's built-in `opencode-go` provider route. If DSH's pi-ai catalog does not yet list a model (for example one just released in the console), the picker will not show it until DSH is upgraded or you add it yourself under `llm-pi-ai`'s `providers.opencode-go.models`.
 - The quota percentage is plan usage as the official API reports it; pay-as-you-go balance spending is not in that endpoint and is not shown.
-- Only verified in a local Web profile; not installed in DSH Desktop (Desktop installs from **Plugins** and needs an app restart). The full Web test-profile flow was exercised end to end: install → settings page → connect → default model → a real chat turn → pill.
+- The full Web test-profile flow was exercised end to end: install → settings page → connect → default model → a real chat turn → pill.
+- Also installed into this machine's DSH Desktop profile through the plugin manager (bundle + link); the host route is registered. The Desktop window UI was not visually verified; restart DSH Desktop to load it.
 - UI copy is available in Simplified Chinese and English; other languages fall back to English.
 - No balance billing, multi-account or per-session spend analytics — a different class of feature.
 

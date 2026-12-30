@@ -123,7 +123,8 @@ OpenCode 官方 usage 接口返回 `rolling`（5 小时滚动）、`weekly`、`m
 - 实测于 **DSH 0.3.0-rc.5**（Web，Windows，Edge/Chromium）。`engines.dsh` 声明 `^0.3.0-rc.5`；没有在 0.4.x 上验证。
 - 使用 DSH 内置的 `opencode-go` 提供商路由；如果 DSH 的 pi-ai 目录还没收录某个新模型（比如控制台里刚发布的），模型选择器里暂时看不到它，可以等 DSH 升级或自行在 `llm-pi-ai` 的 `providers.opencode-go.models` 里补充。
 - 额度百分比是官方接口给的**套餐内用量**；超出套餐后的余额计费不在这个接口里，页面也不会显示余额。
-- 只在本机 profile 下验证；未在 DSH Desktop 里实装测试（桌面版的安装入口在 **插件** 页面，需要重启应用）。Web 测试 profile 的完整流程已实测：安装 → 设置页 → 连接 → 默认模型 → 真实对话 → 胶囊。
+- Web 测试 profile 的完整流程已实测：安装 → 设置页 → 连接 → 默认模型 → 真实对话 → 胶囊。
+- 也已通过插件管理装进本机 DSH Desktop 的 desktop profile（bundle + link），宿主路由已注册；桌面窗口内的界面未目视验证，重启 DSH Desktop 后生效。
 - 界面文案支持简体中文和英文；其他语言回退到英文。
 - 没有做余额计费、多账号、会话级花费统计——那是另一个量级的功能。
 
