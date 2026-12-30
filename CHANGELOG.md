@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-30
+
+Docs-only republish so the npm page carries the npm install instructions and npm badge: README (both languages) now lists dsh plugin add dsh-opencode-go-subscription first, links the npm page, and the version badge is 0.1.1. No code changes from 0.1.0.
+
 ## 0.1.0 — 2026-12-30
 
 First release. Published to npm as `dsh-opencode-go-subscription@0.1.0`

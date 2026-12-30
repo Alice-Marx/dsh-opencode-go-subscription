@@ -1,6 +1,6 @@
 # dsh-opencode-go-subscription
 
-[![version](https://img.shields.io/badge/version-0.1.0-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
+[![version](https://img.shields.io/badge/version-0.1.1-blue)](https://github.com/Alice-Marx/dsh-opencode-go-subscription/releases)
 [![npm](https://img.shields.io/npm/v/dsh-opencode-go-subscription)](https://www.npmjs.com/package/dsh-opencode-go-subscription)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![dsh](https://img.shields.io/badge/DSH-0.3.0--rc.5-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
