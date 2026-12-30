@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go subscription",
+    "description": "Connect an OpenCode Go subscription to DSH: save the API key in the credential store, write the opencode-go provider profile and default model, and show the 5-hour, weekly and monthly quota in Settings → OpenCode Go and below the composer. The key is sent only to opencode.ai. Disconnect removes the stored key and the provider profile added by this plugin."
+  }
+}

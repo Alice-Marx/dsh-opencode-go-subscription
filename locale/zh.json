@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go 订阅",
+    "description": "在 DSH 中接入 OpenCode Go 订阅：把 API Key 存进凭据库，写入 opencode-go 提供商配置和默认模型，并在「设置 → OpenCode Go」和输入区下方显示 5 小时、每周、每月额度。密钥只会发送给 opencode.ai。断开连接会移除本插件保存的密钥与提供商配置。"
+  }
+}

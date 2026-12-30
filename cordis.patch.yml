@@ -1,0 +1,8 @@
+# dsh-opencode-go-subscription bundle layer.
+#
+# Installed with `dsh plugin add <path-or-package>`; the bundle inserts one row
+# into the profile. A profile-level patch can still disable the row by id.
+- insert:
+    - id: opencode-go-subscription
+      name: dsh-opencode-go-subscription
+      config: {}

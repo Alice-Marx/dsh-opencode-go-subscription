@@ -1,0 +1,66 @@
+{
+  "name": "dsh-opencode-go-subscription",
+  "version": "0.1.0",
+  "description": "在 DeepSeek Harness 中接入 OpenCode Go 订阅套餐：保存 API 密钥、写入 opencode-go 提供商、设置默认模型，并在设置页和输入区查看 5 小时 / 每周 / 每月额度。",
+  "type": "module",
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "assets"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5",
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "opencode",
+    "opencode-go",
+    "subscription",
+    "quota",
+    "usage"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alice-Marx/dsh-opencode-go-subscription.git"
+  },
+  "homepage": "https://github.com/Alice-Marx/dsh-opencode-go-subscription#readme",
+  "bugs": {
+    "url": "https://github.com/Alice-Marx/dsh-opencode-go-subscription/issues"
+  }
+}
